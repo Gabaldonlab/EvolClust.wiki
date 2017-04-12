@@ -1,4 +1,5 @@
-# EvolClust - v1.0 (April 2017)
+
+![logo](https://github.com/Gabaldonlab/EvolClust/blob/master/raw/evolclust_logo.small.png) (April 2017)
 
 Marina Marcet-Houben (mmarcet@crg.es) and Toni Gabaldón (tgabaldon@crg.es)
 
