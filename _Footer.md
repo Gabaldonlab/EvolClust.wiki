@@ -1,1 +1,1 @@
-![Logo](https://github.com/Gabaldonlab/EvolClust/blob/master/raw/evolclust_logo.png)
+![Logo](https://github.com/Gabaldonlab/EvolClust/blob/master/raw/evolclust_logo.small.png)
