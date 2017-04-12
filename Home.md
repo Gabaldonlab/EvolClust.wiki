@@ -28,3 +28,16 @@ And run all the jobs detailed in evol_test/jobs/jobs.step3.txt
 
 `python evolclust.py -i evol_test/clusters_by_spe/spe1_00001 -d evol_test --cluster_comparison`
 
+And once done join all results into a single file
+
+`cat cluster_comparison/* >evol_test/all_cluster_comparisons.txt`
+
+For a small dataset you have the option of running this command only once:
+
+`python evolclust.py -i evol_test/complete_cluster_list.txt -d evol_test --cluster_comparison`
+
+`mv evol_test/cluster_comparison/complete_cluster_list.txt evol_test/all_cluster_comparisons.txt`
+
+Then perform a mcl clustering on the all_cluster_comparisons.txt file. This will return a file similar to: out.cluster_mcl.mci.I20. Perform the last step:
+
+`python evolclust.py -i evol_test1/out.cluster_mcl.mci.I20 -d evol_test1 --filter_cluster_families`
