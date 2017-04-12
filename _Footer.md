@@ -1,1 +1,1 @@
-EvolClust v1.0
+![Logo](https://github.com/Gabaldonlab/EvolClust/blob/master/raw/evolclust_logo.png)
