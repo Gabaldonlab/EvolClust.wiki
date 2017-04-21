@@ -1,5 +1,27 @@
 ## Quick start
 
+# Quick start pairwise analysis
+
+The pairwise analysis starts from two fasta files, one belonging to each of the proteomes we want to compare and properly formatted. Each header will have a single code with the following format: SpeTAG<tab>numContig<tab>numProtein. Where numContig is a number representing each contig found in the genome and all proteins found in that contig have the same numContig. NumProtein represents the position of the protein within the contig, contiguous proteins will have contiguous numbers. See the example:
+
+ASPCL_1_01
+
+ASPCL_1_02
+
+ASPCL_2_03
+
+ASPCL_2_04
+
+ASPCL_3_05
+
+To run the program you just need to type:
+
+`python evolclust_pairwise.py -f1 fastaFile1 -f2 fastaFile2 -d outDirName`
+
+Where the fasta files are the formatted proteome files and the -d indicates the name of the folder where the results will be stored. As the program will run a blast search you may also want to use a larger number of processors (--threads).
+
+# Quick start multiple-species
+
 Starting from a mcl clustering result (test_dataset.mcl) done on your proteome database (test_dataset.fa), perform the following steps (results will be written in the folder evol_test):
 
 `python evolclust.py -i test_dataset.mcl -d evol_test -f test_dataset.fa --initial_files`
