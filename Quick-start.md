@@ -4,19 +4,24 @@
 
 The pairwise analysis starts from two fasta files, one belonging to each of the proteomes we want to compare and properly formatted. Each header will have a single code with the following format: SpeTAG_numContig_numProtein. Where numContig is a number representing each contig found in the genome and all proteins found in that contig have the same numContig. NumProtein represents the position of the protein within the contig, contiguous proteins will have contiguous numbers. Each numProtein needs to be unique. See the example:
 
->ASPCL_1_01
+\>ASPCL_1_01
+
 [protein sequence]
 
->ASPCL_1_02
+\>ASPCL_1_02
+
 [protein sequence]
 
->ASPCL_2_03
+\>ASPCL_2_03
+
 [protein sequence]
 
->ASPCL_2_04
+\>ASPCL_2_04
+
 [protein sequence]
 
->ASPCL_3_05
+\>ASPCL_3_05
+
 [protein sequence]
 
 To run the program you just need to type:
