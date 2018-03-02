@@ -34,7 +34,11 @@ Where the fasta files are the formatted proteome files and the -d indicates the 
 
 The input of the Evolclust family method is a list of homologous protein families: a single file with a protein family in each line with the protein codes separated by a tab. Protein codes need to be formated as detailted above. Example file can be seen in test_dataset.mcl
 
-Evolclust is designed to be able to run on hundreds of genomes and therefore the process is divided in different steps so that they can be launched into a computation cluster. Below we detail the pipeline that needs to be followed to obtain the cluster families.
+Evolclust is designed to be able to run on hundreds of genomes and therefore the process is divided in different steps. Still, for a small dataset the evolclust can be run using a single command:
+
+python evolclust.py ...
+
+For a larger dataset evolclust has been designed to run in different steps, some of which can be launched to a computation cluster. To obtain the cluster families the following process needs to be run:
 
 Considering that you have your homologous families are in the test_dataset.mcl file and that all the protein sequences are in a single file (test_dataset.fa), Evolclust can be run as follows:
 
@@ -44,29 +48,23 @@ Results will be found in evol_test and this folder name should be used throughou
 
 For each pair of species included in your dataset perform:
 
-`python evolclust.py -d evol_test -s1 spe1 -s2 spe2 --calculate_thresholds`
+`python -s1 species_code1 -s2 species_code2 --get_pairwise_clusters -d evol_test`
 
-`python evolclust.py -d evol_test -s1 spe1 -s2 spe2 --get_pairwise_clusters`
+The list of all commands can be found in evol_test/jobs/jobs.step1.txt
 
-The list of commands can be found in evol_test/jobs/jobs.step1.txt and jobs.step2.txt. Commands can be run together (evol_test/jobs/jobs.step1_2.txt).
-
-Once all the processed have finished, run:
+Once all the processes have finished, run:
 
 `python evolclust.py -d evol_test --filter_clusters`
 
-And run all the jobs detailed in evol_test/jobs/jobs.step3.txt
+This process required the presence of mcl in your computer. If mcl is not in your path, you will need to use the following option to say where it is: `--path_mcl`
+
+And run all the jobs detailed in evol_test/jobs/jobs.step2.txt
 
 `python evolclust.py -i evol_test/clusters_by_spe/spe1_00001 -d evol_test --cluster_comparison`
 
 And once done join all results into a single file
 
 `cat cluster_comparison/* >evol_test/all_cluster_comparisons.txt`
-
-For a small dataset you have the option of running this command only once:
-
-`python evolclust.py -i evol_test/complete_cluster_list.txt -d evol_test --cluster_comparison`
-
-`mv evol_test/cluster_comparison/complete_cluster_list.txt evol_test/all_cluster_comparisons.txt`
 
 Then perform a mcl clustering on the all_cluster_comparisons.txt file. This will return a file similar to: out.cluster_mcl.mci.I20. Perform the last step:
 
