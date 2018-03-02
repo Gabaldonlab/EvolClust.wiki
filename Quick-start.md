@@ -34,9 +34,9 @@ Where the fasta files are the formatted proteome files and the -d indicates the 
 
 The input of the Evolclust family method is a list of homologous protein families: a single file with a protein family in each line with the protein codes separated by a tab. Protein codes need to be formated as detailted above. Example file can be seen in test_dataset.mcl
 
-Evolclust is designed to be able to run on hundreds of genomes and therefore the process is divided in different steps. Still, for a small dataset the evolclust can be run using a single command:
+Evolclust is designed to be able to run on hundreds of genomes and therefore the process is divided in different steps. Still, for a small dataset evolclust can be run using a single command:
 
-python evolclust.py ...
+`python evolclust.py -i test_dataset.mcl -f test_dataset.fa -d evol_test --local`
 
 For a larger dataset evolclust has been designed to run in different steps, some of which can be launched to a computation cluster. To obtain the cluster families the following process needs to be run:
 
