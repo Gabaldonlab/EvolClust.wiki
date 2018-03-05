@@ -1,8 +1,8 @@
 ## Quick start
 
-### Quick start Evolclust pairwise method
+### Starting files
 
-The pairwise analysis starts from two fasta files, one belonging to each of the proteomes we want to compare and properly formatted. Each header will have a single code with the following format: SpeTAG_numContig_numProtein. Where numContig is a number representing each contig found in the genome and all proteins found in that contig have the same numContig. NumProtein represents the position of the protein within the contig, contiguous proteins will have contiguous numbers. Each numProtein needs to be unique. See the example:
+Evolclust needs to files to start: the fasta file that includes all the proteomes considered in the study and a file containing the protein families. The fasta file will include the proteins we want to compare with a formatted header. Each header needs to have a single code with the following format: SpeTAG_numContig_numProtein. Where numContig is a number representing each contig found in the genome and all proteins found in that contig have the same numContig. NumProtein represents the position of the protein within the contig, contiguous proteins will have contiguous numbers. Each numProtein needs to be unique. See the example:
 
 \>ASPCL_1_01
 
@@ -24,21 +24,13 @@ The pairwise analysis starts from two fasta files, one belonging to each of the 
 
 [protein sequence]
 
-To run the program you just need to type:
+The list of homologous protein families is a single file with a protein family in each line with the protein codes separated by a tab. Protein codes need to be formatted as detailed above. Example file can be seen in test_dataset.mcl
 
-`python evolclust_pairwise.py -f1 fastaFile1 -f2 fastaFile2 -d outDirName`
-
-Where the fasta files are the formatted proteome files and the -d indicates the name of the folder where the results will be stored. As the program will run a blast search you may also want to use a larger number of processors (--threads).
-
-### Quick start Evolclust family method
-
-The input of the Evolclust family method is a list of homologous protein families: a single file with a protein family in each line with the protein codes separated by a tab. Protein codes need to be formated as detailted above. Example file can be seen in test_dataset.mcl
-
-Evolclust is designed to be able to run on hundreds of genomes and therefore the process is divided in different steps. Still, for a small dataset evolclust can be run using a single command:
+Evolclust has been designed to process the comparison of hundreds of genomes. In order to do that it separates the process in different steps. Some of those steps can be processed in a computation cluster to speed up the process. Still, for a small dataset evolclust can complete the process with a single command:
 
 `python evolclust.py -i test_dataset.mcl -f test_dataset.fa -d evol_test --local`
 
-For a larger dataset evolclust has been designed to run in different steps, some of which can be launched to a computation cluster. To obtain the cluster families the following process needs to be run:
+For larger datasets this is the process that needs to be followed:
 
 Considering that you have your homologous families are in the test_dataset.mcl file and that all the protein sequences are in a single file (test_dataset.fa), Evolclust can be run as follows:
 
